@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Job Detail</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: Inter, system-ui, Arial, sans-serif; background:#f8fafc; color:#111827; }
+    .card { background: #fff; border-radius:10px; padding:18px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); }
+    .muted { color:#6b7280; font-size:14px; }
+    .apply { background:#2563eb; color:#fff; padding:10px 14px; border-radius:8px; border:0; cursor:pointer; }
+  </style>
+</head>
+<body class="p-4">
+  <a href="code.html" style="color:#2563eb; display:inline-block; margin-bottom:12px;">← Back to listing</a>
+
+  <div id="root" class="max-w-3xl mx-auto">
+    <div class="card">
+      <h1 id="jobTitle" class="text-2xl font-bold" style="margin:0 0 6px 0;">Job Title</h1>
+      <div id="jobMeta" class="muted" style="margin-bottom:12px;">Company • Location • Salary</div>
+
+      <div id="jobSummary" style="margin-bottom:12px; color:#374151;"></div>
+
+      <h3 style="margin:12px 0 6px 0;">About this role</h3>
+      <div id="jobDesc" style="color:#374151; line-height:1.5; white-space:pre-wrap;"></div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+        <button id="applyBtn" class="apply">Apply</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+
+  function getQuery(key) {
+    var q = window.location.search.substring(1).split('&');
+    for (var i=0;i<q.length;i++){
+      var kv = q[i].split('=');
+      if (kv[0] === key) return decodeURIComponent(kv[1] || '');
+    }
+    return null;
+  }
+
+  var JOBS = {
+    'software-engineer-intern': {
+      title: 'Software Engineer Intern',
+      meta: '$30/hr · Internship · Tech Solutions Inc. · Remote',
+      summary: 'Work on small features, fix bugs, and learn software engineering practices.',
+      desc: 'As a Software Engineer Intern you will:\n\n• Implement small features and fixes in our codebase.\n• Write unit tests and documentation.\n• Work closely with senior engineers for code reviews and mentorship.\n\nRequirements:\n• Basic knowledge of JavaScript and HTML/CSS.\n• Eagerness to learn and collaborate.\n\nPerks:\n• Remote-friendly, mentorship, and stipend.'
+    },
+    'ux-ui-designer': {
+      title: 'UX/UI Designer',
+      meta: '$95k/yr · Full-time · Creative Minds LLC · New York, NY',
+      summary: 'Design beautiful and usable interfaces for our web and mobile products.',
+      desc: 'As a UX/UI Designer you will:\n\n• Create wireframes, user flows, and high-fidelity mockups.\n• Work with product & engineering to ship polished UI.\n• Conduct user research and usability tests.\n\nRequirements:\n• Familiarity with Figma or Sketch.\n• Strong visual design and prototyping skills.\n\nPerks:\n• Flexible hours, strong design culture, competitive salary.'
+    },
+    'product-manager': {
+      title: 'Product Manager',
+      meta: '$120k/yr · Full-time · Innovate Co. · San Francisco, CA',
+      summary: 'Lead product definition from idea to execution and measure impact.',
+      desc: 'As a Product Manager you will:\n\n• Define product requirements and roadmap.\n• Work with cross-functional teams to launch features.\n• Track KPIs and iterate quickly.\n\nRequirements:\n• Good communication and data-driven mindset.\n• Experience shipping at least one product feature.\n\nPerks:\n• Stock options, healthcare, and team retreats.'
+    }
+  };
+
+  var slug = getQuery('job') || (localStorage.getItem('selectedJobId') || '');
+  if (slug && slug.indexOf('%20') !== -1) slug = decodeURIComponent(slug);
+
+
+  var jobData = JOBS[slug];
+  if (!jobData) {
+   
+    var s = (slug || '').toLowerCase().replace(/\s+/g,'-');
+    jobData = JOBS[s];
+  }
+
+  if (!jobData) {
+    var keys = Object.keys(JOBS);
+    if (keys.length) {
+      jobData = JOBS[keys[0]];
+    } else {
+      jobData = {
+        title: 'Job not found',
+        meta: '',
+        summary: '',
+        desc: 'No details are available for this job.'
+      };
+    }
+  }
+
+ 
+  document.getElementById('jobTitle').textContent = jobData.title;
+  document.getElementById('jobMeta').textContent = jobData.meta;
+  document.getElementById('jobSummary').textContent = jobData.summary;
+  document.getElementById('jobDesc').textContent = jobData.desc;
+
+  document.getElementById('applyBtn').addEventListener('click', function () {
+    try { localStorage.setItem('appliedJob', (slug || jobData.title)); } catch (e) {}
+    window.location.href = 'jobapply.html?job=' + encodeURIComponent(slug || jobData.title);
+  });
+
+})();
+</script>
+</body>
+</html>

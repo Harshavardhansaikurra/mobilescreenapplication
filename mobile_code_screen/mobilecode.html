@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Editor</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/javascript/javascript.min.js"></script>
+
+<style>
+    body { background: #f9fafb; }
+    .CodeMirror {
+        height: 300px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body class="p-4">
+
+
+<div class="flex justify-between items-center mb-4">
+    <h1 id="challengeTitle" class="text-xl font-bold"></h1>
+    <button onclick="goBack()" class="text-blue-600 font-medium">Back</button>
+</div>
+
+
+<div>
+    <label class="font-semibold">Your Code:</label>
+    <textarea id="codeArea"></textarea>
+</div>
+
+
+<div class="mt-4">
+    <label class="font-semibold">Input:</label>
+    <textarea id="inputArea"
+    class="w-full border rounded-lg p-2 h-20 text-sm"></textarea>
+</div>
+
+<div class="mt-4">
+    <button id="runButton"
+        class="w-full bg-blue-600 text-white p-3 rounded-lg font-semibold">
+        Run (Mock)
+    </button>
+</div>
+
+<div class="mt-4">
+    <label class="font-semibold">Output:</label>
+    <pre id="outputArea"
+    class="w-full bg-black text-green-400 p-3 rounded-lg h-32 overflow-auto text-sm"></pre>
+</div>
+
+<script>
+let challengeName = localStorage.getItem("selectedChallenge") || "Code Editor";
+document.getElementById("challengeTitle").innerText = challengeName;
+
+let editor = CodeMirror.fromTextArea(document.getElementById("codeArea"), {
+    mode: "javascript",
+    lineNumbers: true,
+    theme: "default",
+});
+
+let savedCode = localStorage.getItem("code_" + challengeName);
+if (savedCode) editor.setValue(savedCode);
+
+
+editor.on("change", function () {
+    localStorage.setItem("code_" + challengeName, editor.getValue());
+});
+
+document.getElementById("runButton").onclick = function () {
+    let output = 
+        " No compiler connected.\n" +
+        "Code saved locally.\n\n" +
+        "You wrote:\n" + editor.getValue();
+
+    document.getElementById("outputArea").innerText = output;
+};
+
+function goBack() {
+    window.history.back();
+}
+</script>
+
+</body>
+</html>

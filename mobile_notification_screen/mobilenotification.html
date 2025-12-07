@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Notification Detail</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: Inter, system-ui, Arial, sans-serif; background:#f3f4f6; color:#0f172a; }
+    .card { background: #fff; border-radius:12px; padding:16px; box-shadow: 0 8px 24px rgba(2,6,23,0.06); }
+    .muted { color:#6b7280; }
+    .small { font-size:13px; }
+  </style>
+</head>
+<body class="min-h-screen p-4">
+
+  <div class="flex items-center gap-3 mb-4">
+    <a id="backBtn" class="text-blue-600 small" href="../mobile_notification_screen/code.html">&larr; Back</a>
+    <h1 class="text-lg font-semibold">Notification</h1>
+  </div>
+
+  <div id="root" class="max-w-lg mx-auto">
+    <div id="detailCard" class="card">
+      <h2 id="title" class="text-xl font-bold mb-2">Title</h2>
+      <div id="meta" class="muted small mb-3"></div>
+      <div id="message" class="text-gray-800 leading-relaxed whitespace-pre-wrap"></div>
+
+      <div class="mt-6 flex justify-end gap-3">
+        <button id="closeBtn" class="px-4 py-2 rounded-md bg-gray-100">Close</button>
+        <button id="markReadBtn" class="px-4 py-2 rounded-md bg-blue-600 text-white">Mark read</button>
+      </div>
+    </div>
+
+    <div id="empty" class="mt-6 card text-center muted" style="display:none;">
+      No message selected. Go back and tap a notification to view its details.
+    </div>
+  </div>
+
+<script>
+(function () {
+
+  var raw = null;
+  try { raw = localStorage.getItem('selected_notification'); } catch(e) { raw = null; }
+  var data = {};
+  if (raw) {
+    try { data = JSON.parse(raw) || {}; } catch (e) { data = {}; }
+  }
+
+  var titleEl = document.getElementById('title');
+  var msgEl = document.getElementById('message');
+  var metaEl = document.getElementById('meta');
+  var detailCard = document.getElementById('detailCard');
+  var empty = document.getElementById('empty');
+
+  if (!data || (!data.title && !data.message)) {
+
+    detailCard.style.display = 'none';
+    empty.style.display = '';
+  } else {
+    empty.style.display = 'none';
+    detailCard.style.display = '';
+
+
+    titleEl.textContent = data.title || 'Notification';
+    msgEl.textContent = data.message || '';
+
+ metaEl.textContent = ''; 
+
+    detailCard.classList.remove('bg-primary/10');
+    detailCard.classList.add('bg-white');
+  }
+
+ 
+  document.getElementById('closeBtn').addEventListener('click', function () {
+    window.location.href = '../mobile_notification_screen/code.html';
+  });
+
+
+  document.getElementById('backBtn').addEventListener('click', function (e) {
+ 
+  });
+
+
+  document.getElementById('markReadBtn').addEventListener('click', function () {
+    
+    try {
+     
+      var readKey = 'app_read_notifications_v1';
+      var listRaw = localStorage.getItem(readKey);
+      var readList = listRaw ? JSON.parse(listRaw) : [];
+      var title = (data.title || '').toString().toLowerCase().trim();
+      var id = (title ? title.replace(/[^\w\s-]/g,'').replace(/\s+/g,'-') : 'selected-notif') + '-detail';
+      if (readList.indexOf(id) === -1) {
+        readList.push(id);
+        localStorage.setItem(readKey, JSON.stringify(readList));
+      }
+    } catch (e) {}
+        window.location.href = '../mobile_notification_screen/code.html';
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Impulse Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2594e9",
+            "background-light": "#f6f7f8",
+            "background-dark": "#111a21",
+          },
+          fontFamily: {
+            "display": ["Inter"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex flex-col bg-background-light dark:bg-background-dark p-4 sticky top-0 z-10 border-b border-slate-200/80 dark:border-slate-800/80">
+<div class="flex items-center justify-between pb-3">
+<h1 class="text-2xl font-bold text-slate-900 dark:text-slate-50 tracking-tight">Impulse</h1>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+<div class="flex-1">
+<label class="flex flex-col w-full">
+<div class="flex w-full flex-1 items-stretch rounded-full h-10 bg-slate-200/60 dark:bg-slate-800/60">
+<div class="text-slate-500 dark:text-slate-400 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-full text-slate-800 dark:text-slate-200 focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-slate-500 dark:placeholder:text-slate-400 px-2 text-base font-normal leading-normal" placeholder="Search for users..." value=""/>
+</div>
+</label>
+</div>
+</div>
+<div class="pt-4">
+<div class="flex overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex items-stretch px-4 gap-3">
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-[300px]">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex flex-col" data-alt="Abstract gradient banner in shades of blue and purple." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDl6tfd2Zzr8j9ADXKjiC9QKNF0CzLBC51J06BVr1BvFAsAIh6wYwpNz0XkG6ERKJ9rb1U09TTisJh3UkHVwjRJwPUcqe9nlide9DE309rThfS6ThL8BkU1r1upyvSNMN9mKxeKLzIWMXOLEOtRoVx-OizhvugnHi1InmlmPCnCcmA5p3-rdBlmjcEJxEatX6zhQ2ZL_d6xtz_Vf1dEEwQrQ1Fn3XDzlIuirGrGEl5nGHccEaxQjft6EQ0LRAVOrFO_Dd_fKPEokR0I");'></div>
+<div>
+<p class="text-slate-800 dark:text-slate-100 text-base font-medium leading-normal">Featured Companies Hiring Now</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Discover top tech companies and apply.</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-[300px]">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex flex-col" data-alt="Person working on a laptop in a modern office." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDQadFSBwgwzEq0fEtsOIBHngZVt6fWjWPjuPHmkCt71dP4BKP98EBoFXTw5WH3YfPYsEDy-P2y4Gs78L6Wf7U4poZDG12LiMecklK5ajoGlNX7TObJwCWxPe0-vHV-7b_AYnHeRonGM1dPwt4ffhv4JOrrQvEETQVonhRZmY16S9AvlXNMqtWh-RDB9th1xlrZr_8oKjlWvCNooe38m-S_7B5D3epceMqhozWeML71vSdsDEyc4YG472nTBNPsrgju9IfS1CvkCuP_");'></div>
+<div>
+<p class="text-slate-800 dark:text-slate-100 text-base font-medium leading-normal">Tips for Your Next Interview</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Ace your interview with our expert advice.</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-[300px]">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex flex-col" data-alt="A brightly lit co-working space with people collaborating." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHbE9zkn6MK_bLh0BNMrcXjuExkOgx5Lchp4UmKPeiCK5TmnWSUWFYkFCt50vTsRm-LIxil8GujiLftR8mgMkjrJoQWvflY2QUHF9uEkR0lgIntBYl_ajTnhKNUWpyMOgbqW-OOxppIZ9jYvs0Q0FMEIIWitgDQzYRPThg3bcdf8swB1UTZhag8Xvt8aQRua-pZX9Uzt1mucjta8e8Lxw8iQMpa9BvsAjKJF6KyaPATv6fb4A62Bd58Kp_JdKcP84tDKkgwDbWKtfi");'></div>
+<div>
+<p class="text-slate-800 dark:text-slate-100 text-base font-medium leading-normal">Explore New Opportunities</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Find jobs that match your skills perfectly.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-center items-center gap-2 pt-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+<div class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+</div>
+</div>
+<div>
+<h2 class="text-slate-900 dark:text-slate-50 text-xl font-bold leading-tight tracking-tight px-4 pb-3 pt-6">Job &amp; Internship Hunt</h2>
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-slate-200/60 dark:bg-slate-800/60">
+<div class="text-slate-500 dark:text-slate-400 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-800 dark:text-slate-200 focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-slate-500 dark:placeholder:text-slate-400 pl-2 text-base font-normal leading-normal" placeholder="Search by title, company, or keyword" value=""/>
+<button class="text-slate-500 dark:text-slate-400 flex items-center justify-center px-4">
+<span class="material-symbols-outlined text-xl">tune</span>
+</button>
+</div>
+</label>
+</div>
+<div class="flex flex-col gap-3 px-4 pb-24">
+<div class="flex items-center justify-between gap-4 rounded-xl bg-white dark:bg-slate-800 p-4 shadow-sm">
+<div class="flex flex-col gap-1 flex-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">$30/hr - Internship</p>
+<p class="text-slate-900 dark:text-slate-50 text-base font-bold leading-tight">Software Engineer Intern</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Tech Solutions Inc. - Remote</p>
+</div>
+<div class="w-14 h-14 bg-center bg-no-repeat bg-cover rounded-lg flex-shrink-0" data-alt="Tech Solutions Inc. company logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDFBdt9EVy6qrG1lpRZzM-iEgqcIbPNLjnxvd7599pFjtLlbIN2Sl6nW9r0rXUIf89NsqbFMg41eDwwMqh63XgxMFr-8di1KB96SNV4z8TRojdU5_Vw1g1ZRH6E-YaVox-9xrwEYAl67Qt_u8mUdIETU-R3CdxEho_8daFdtO2LwfOsQwCCkBgGcvCNk-rsciEuYckTFb5UyA2fY6Pf2nOWHluhHksUSRbTE7iDoculM5m9Kaqp4ShceIxEaAHxq3e5t1kzoa8C_Rpb");'></div>
+</div>
+<div class="flex items-center justify-between gap-4 rounded-xl bg-white dark:bg-slate-800 p-4 shadow-sm">
+<div class="flex flex-col gap-1 flex-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">$95k/yr - Full-time</p>
+<p class="text-slate-900 dark:text-slate-50 text-base font-bold leading-tight">UX/UI Designer</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Creative Minds LLC - New York, NY</p>
+</div>
+<div class="w-14 h-14 bg-center bg-no-repeat bg-cover rounded-lg flex-shrink-0" data-alt="Creative Minds LLC company logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD5ZiNvx-8QX8JOA4Ku0GP48CoUWiNW4tJ0VuXkOTspsJgYMPbWOMesXnd_MhjU2uwUrSLQOfjVnOyGa2rbm_vgUg2NgJbgY7oE9RW_8RwLE4Ly_BikyTHSqmfkhjQhZHW6XNGoN5O3M6YOLQk26IMhJu8FLr9YJuHwPMJnjiZX2EFkWlCwOrktnD688149WZQvN2Z3Jc9zNX9hzcE65z4re_USNj9tAv8qLXUT1F_HTnjDQuWUi4ZTbm_EHS9PF7bN80Qtucsn3UH6");'></div>
+</div>
+<div class="flex items-center justify-between gap-4 rounded-xl bg-white dark:bg-slate-800 p-4 shadow-sm">
+<div class="flex flex-col gap-1 flex-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">$120k/yr - Full-time</p>
+<p class="text-slate-900 dark:text-slate-50 text-base font-bold leading-tight">Product Manager</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Innovate Co. - San Francisco, CA</p>
+</div>
+<div class="w-14 h-14 bg-center bg-no-repeat bg-cover rounded-lg flex-shrink-0" data-alt="Innovate Co. company logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqiLwt4Q7sJ3uNzF2cHeKzbJ79sEm6Ol9L_D9ImU280coiBHcTZx_W8T3q-jIzcPywiu8IdAr6bbvqoB4sHzhj1FZ2G19UUDo7KQ8PiUnqvX4oQyvKeVNEze-C8rj0PjF6pdMPjk74G9Ke__MjlvKaUY5v9WO9PXhoQ8HeokwEfS3wsksfoBXv4pwecRofa8rZMt3J4zMZHgOOOe5rc_MZtljVKV7n9oFnEkCLj9DMU2NduuYfT4yn19jJoykCGvOZZ0Q-2zze71iz");'></div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 right-0 h-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800/80">
+<div class="grid h-full max-w-lg grid-cols-4 mx-auto font-medium">
+<button class="inline-flex flex-col items-center justify-center px-5 group" type="button">
+<div class="flex items-center justify-center w-14 h-7 rounded-full bg-primary text-white">
+<span class="material-symbols-outlined text-2xl !fill-1">home</span>
+</div>
+<span class="text-sm text-primary dark:text-primary">Home</span>
+</button>
+<button class="inline-flex flex-col items-center justify-center px-5 text-slate-500 dark:text-slate-400 group hover:text-primary dark:hover:text-primary" type="button">
+<div class="flex items-center justify-center w-14 h-7 rounded-full">
+<span class="material-symbols-outlined text-2xl">code</span>
+</div>
+<span class="text-sm">Code</span>
+</button>
+<button class="inline-flex flex-col items-center justify-center px-5 text-slate-500 dark:text-slate-400 group hover:text-primary dark:hover:text-primary" type="button">
+<div class="flex items-center justify-center w-14 h-7 rounded-full">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</div>
+<span class="text-sm">Notifications</span>
+</button>
+<button class="inline-flex flex-col items-center justify-center px-5 text-slate-500 dark:text-slate-400 group hover:text-primary dark:hover:text-primary" type="button">
+<div class="flex items-center justify-center w-14 h-7 rounded-full">
+<span class="material-symbols-outlined text-2xl">person</span>
+</div>
+<span class="text-sm">Profile</span>
+</button>
+</div>
+</div>
+</div>
+<script src="homescreen.js"></script>
+</body></html>

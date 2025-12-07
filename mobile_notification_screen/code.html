@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Impulse - Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative mx-auto flex h-screen max-w-sm flex-col overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Top App Bar -->
+<header class="flex shrink-0 items-center justify-between bg-background-light dark:bg-background-dark p-4 pb-2">
+<h1 class="flex-1 text-2xl font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-gray-50">Notifications</h1>
+<button class="text-sm font-semibold text-primary dark:text-primary hover:text-primary/80">Mark all as read</button>
+</header>
+<!-- Main Content - Notifications List -->
+<main class="flex-1 overflow-y-auto">
+<div class="flex h-full flex-col gap-1 px-2 py-2">
+<!-- Section: Today -->
+<h3 class="px-2 pb-2 pt-4 text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-gray-100">Today</h3>
+<div class="flex flex-col gap-1">
+<!-- Notification Item: New Message -->
+<div class="notification-card flex items-center gap-4 rounded-xl bg-primary/10 dark:bg-primary/20 px-4 py-3">
+<div class="relative flex-1">
+<div class="flex items-center gap-4">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/20 dark:bg-primary/30 text-primary dark:text-white">
+<span class="material-symbols-outlined !text-2xl">chat_bubble</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-medium leading-normal text-gray-900 dark:text-gray-50 line-clamp-1">New Message from Robert Fox</p>
+<p class="text-sm font-normal leading-normal text-gray-600 dark:text-gray-400 line-clamp-2">Sounds great, I've sent over the contract for you...</p>
+</div>
+</div>
+</div>
+<div class="flex shrink-0 flex-col items-end gap-1.5 self-start">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">5m</p>
+<div class="unread-dot size-2.5 rounded-full bg-primary"></div>
+</div>
+</div>
+<!-- Notification Item: Job Application Update -->
+<div class="notification-card  flex items-center gap-4 rounded-xl bg-white dark:bg-background-dark px-4 py-3">
+<div class="flex flex-1 items-center gap-4">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+<span class="material-symbols-outlined !text-2xl">work</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-medium leading-normal text-gray-900 dark:text-gray-50 line-clamp-1">Impulse has viewed your application</p>
+<p class="text-sm font-normal leading-normal text-gray-600 dark:text-gray-400 line-clamp-2">Your application for the Senior Product Designer role...</p>
+</div>
+</div>
+<div class="shrink-0 self-start">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">1h</p>
+</div>
+</div>
+</div>
+<!-- Section: Yesterday -->
+<h3 class="px-2 pb-2 pt-6 text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-gray-100">Yesterday</h3>
+<div class="flex flex-col gap-1">
+<!-- Notification Item: Profile View -->
+<div class="notification-card  flex items-center gap-4 rounded-xl bg-white dark:bg-background-dark px-4 py-3">
+<div class="flex flex-1 items-center gap-4">
+<div class="flex size-12 shrink-0 items-center justify-center">
+<img class="h-12 w-12 rounded-full object-cover" data-alt="Profile picture of a recruiter from Google" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClWOmIJ-yVDxLmMWDdKFvJkVvz7fycDPa_J7Nu1zaYpOrKRBV4Hivm4PQnnCty05j-LTBdKtMivwwGOUAioQ9ZE8dpeJO182qjdBAu0bqJCgCSTD1Gfoilyt0JKjcwhKyWEEGe-WQDQSewAEirm7aud6pY-g13Ursm_zcD2vJ00cYPKeg09277pDmML8OErQ57JwS8gAXpSWLxTjU05vHaNP2f8ne1VvDNPu3Zr2UcVxsBTze6QE5OSQNJXUbVmuGcPW5X3ih7wtHs"/>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-medium leading-normal text-gray-900 dark:text-gray-50 line-clamp-1">Recruiter from Google viewed your profile</p>
+<p class="text-sm font-normal leading-normal text-gray-600 dark:text-gray-400 line-clamp-2">A recruiter is interested in your qualifications.</p>
+</div>
+</div>
+<div class="shrink-0 self-start">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">1d</p>
+</div>
+</div>
+<!-- Notification Item: New Job Matches -->
+<div class="notification-card  flex items-center gap-4 rounded-xl bg-white dark:bg-background-dark px-4 py-3">
+<div class="flex flex-1 items-center gap-4">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+<span class="material-symbols-outlined !text-2xl">new_releases</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-medium leading-normal text-gray-900 dark:text-gray-50 line-clamp-1">New Job Matches</p>
+<p class="text-sm font-normal leading-normal text-gray-600 dark:text-gray-400 line-clamp-2">5 new opportunities match your profile.</p>
+</div>
+</div>
+<div class="shrink-0 self-start">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">1d</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="shrink-0 border-t border-gray-200 bg-white/80 dark:border-gray-800 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="mx-auto flex h-16 max-w-sm items-center justify-around px-2">
+<a class="flex flex-col items-center gap-1 p-2 text-gray-500 dark:text-gray-400 transition-colors hover:text-primary" href="../mobile_home_screen/code.html">
+<span class="material-symbols-outlined">home</span>
+<span class="text-xs font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-gray-500 dark:text-gray-400 transition-colors hover:text-primary" href="../mobile_home_screen/code.html">
+<span class="material-symbols-outlined">code</span>
+<span class="text-xs font-medium">Code</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-primary dark:text-primary transition-colors hover:text-primary/80" href="../mobile_notification_screen/code.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1, 'wght' 600;">notifications</span>
+<span class="text-xs font-bold">Notification</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-gray-500 dark:text-gray-400 transition-colors hover:text-primary" href="../mobile_profile_screen/code.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-xs font-medium">Profile</span>
+</a>
+</div>
+</nav>
+</div>
+<script src="mobilenotification.js"></script>
+</body></html>
